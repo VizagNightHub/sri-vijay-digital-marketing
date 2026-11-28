@@ -53,6 +53,7 @@ export interface SiteProfile {
   totalClients: string;
   bgVideoUrl: string;
   bgVideoOpacity?: number;
+  businessCategories?: string[];
 }
 
 export interface LeadSubmission {
