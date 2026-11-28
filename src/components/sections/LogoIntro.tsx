@@ -24,7 +24,6 @@ export default function LogoIntro() {
         >
           <video
             src="/intro.mp4"
-            poster="/logo.jpeg"
             autoPlay
             muted
             playsInline
