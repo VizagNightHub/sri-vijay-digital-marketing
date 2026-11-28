@@ -13,9 +13,12 @@ export const DEFAULT_PROFILE: SiteProfile = {
     "Led by Founder P. Balaji, Sri Vijay Digital Marketing helps local businesses, startups, and growing brands turn online attention into measurable revenue through performance ads, search visibility, and creative storytelling.",
   creditText:
     "Sri Vijaya Digital Marketing website designed and developed by Lenka Ventures - Design Team",
-  instagramUrl: "https://www.instagram.com/sri_vijay_digital_marketing?evlk=a2N4OGdrd3VlMHFn&utm_source=qr",
+  instagramUrl: "https://instagram.com/",
   youtubeUrl: "https://youtube.com/",
   extraSocials: [],
+  totalProjects: "120+",
+  totalClients: "75+",
+  bgVideoUrl: "",
 };
 
 export const DEFAULT_SERVICES: ServiceItem[] = [
