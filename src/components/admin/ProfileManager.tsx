@@ -10,7 +10,10 @@ interface ProfileManagerProps {
 }
 
 export default function ProfileManager({ profile, onRefresh }: ProfileManagerProps) {
-  const [form, setForm] = useState<SiteProfile>(profile);
+  const [form, setForm] = useState<SiteProfile>({
+    ...profile,
+    bgVideoOpacity: profile.bgVideoOpacity ?? 28,
+  });
   const [newPlatform, setNewPlatform] = useState("");
   const [newUrl, setNewUrl] = useState("");
   const [saving, setSaving] = useState(false);
@@ -85,20 +88,40 @@ export default function ProfileManager({ profile, onRefresh }: ProfileManagerPro
         </div>
       </div>
 
-      <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-        <label className="text-xs font-bold uppercase text-slate-700">
-          Background Watermark Video / Client Reel URL (.mp4)
-        </label>
-        <input
-          type="url"
-          placeholder="https://.../client-reel.mp4"
-          value={form.bgVideoUrl || ""}
-          onChange={(e) => setForm({ ...form, bgVideoUrl: e.target.value })}
-          className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm"
-        />
-        <p className="mt-1.5 text-[11px] text-slate-500">
-          Plays silently at low opacity in the background so mobile users can scroll and tap smoothly without distraction.
-        </p>
+      <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+        <div>
+          <label className="text-xs font-bold uppercase text-slate-700">
+            Background Watermark Video / Client Reel URL (.mp4)
+          </label>
+          <input
+            type="url"
+            placeholder="https://.../client-reel.mp4"
+            value={form.bgVideoUrl || ""}
+            onChange={(e) => setForm({ ...form, bgVideoUrl: e.target.value })}
+            className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm"
+          />
+        </div>
+
+        <div>
+          <div className="flex justify-between text-xs font-bold text-slate-700">
+            <span>Watermark Video Visibility (Transparency)</span>
+            <span className="text-royal-600">{form.bgVideoOpacity ?? 28}%</span>
+          </div>
+          <input
+            type="range"
+            min={5}
+            max={70}
+            step={1}
+            value={form.bgVideoOpacity ?? 28}
+            onChange={(e) =>
+              setForm({ ...form, bgVideoOpacity: Number(e.target.value) })
+            }
+            className="mt-1.5 h-2 w-full cursor-pointer accent-royal-600"
+          />
+          <p className="mt-1 text-[11px] text-slate-500">
+            Recommended: 25%–35% so the reel is clearly visible without disturbing text on mobile.
+          </p>
+        </div>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
