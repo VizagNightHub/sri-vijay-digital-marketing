@@ -68,7 +68,10 @@ export default function HomePage() {
 
   return (
     <div className="relative min-h-screen bg-white text-slate-900">
-      <WatermarkVideo videoUrl={profile.bgVideoUrl} />
+      <WatermarkVideo
+        videoUrl={profile.bgVideoUrl}
+        opacityPercent={profile.bgVideoOpacity}
+      />
       <LogoIntro />
       <Navbar
         profile={profile}
