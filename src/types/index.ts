@@ -30,6 +30,23 @@ export interface OfferItem {
   active: boolean;
 }
 
+export interface ClientReel {
+  id?: string;
+  clientName: string;
+  category: string;
+  videoUrl: string;
+  resultTag: string;
+}
+
+export interface CaseStudy {
+  id?: string;
+  clientTitle: string;
+  industry: string;
+  beforeMetric: string;
+  afterMetric: string;
+  summary: string;
+}
+
 export interface SocialLink {
   platform: string;
   url: string;
