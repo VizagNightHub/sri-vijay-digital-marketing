@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { SiteProfile, SocialLink } from "@/types";
+import { DEFAULT_BUSINESS_CATEGORIES } from "@/lib/defaults";
 import { saveSiteProfile } from "@/lib/firestoreService";
 
 interface ProfileManagerProps {
@@ -13,11 +14,32 @@ export default function ProfileManager({ profile, onRefresh }: ProfileManagerPro
   const [form, setForm] = useState<SiteProfile>({
     ...profile,
     bgVideoOpacity: profile.bgVideoOpacity ?? 28,
+    businessCategories:
+      profile.businessCategories && profile.businessCategories.length > 0
+        ? profile.businessCategories
+        : DEFAULT_BUSINESS_CATEGORIES,
   });
   const [newPlatform, setNewPlatform] = useState("");
   const [newUrl, setNewUrl] = useState("");
+  const [newCategory, setNewCategory] = useState("");
   const [saving, setSaving] = useState(false);
   const [savedMsg, setSavedMsg] = useState("");
+
+  const addCategory = () => {
+    if (!newCategory.trim()) return;
+    setForm({
+      ...form,
+      businessCategories: [...(form.businessCategories || []), newCategory.trim()],
+    });
+    setNewCategory("");
+  };
+
+  const removeCategory = (idx: number) => {
+    setForm({
+      ...form,
+      businessCategories: (form.businessCategories || []).filter((_, i) => i !== idx),
+    });
+  };
 
   const addExtraSocial = () => {
     if (!newPlatform.trim() || !newUrl.trim()) return;
@@ -41,7 +63,7 @@ export default function ProfileManager({ profile, onRefresh }: ProfileManagerPro
     setSavedMsg("");
     await saveSiteProfile(form);
     setSaving(false);
-    setSavedMsg("Profile, Stats & Video updated live!");
+    setSavedMsg("Profile, Categories & Video updated live!");
     onRefresh();
   };
 
@@ -52,7 +74,7 @@ export default function ProfileManager({ profile, onRefresh }: ProfileManagerPro
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="text-lg font-bold text-royal-700">
-          Company Profile, Live Stats &amp; Background Reel
+          Company Profile, Categories, Stats &amp; Video
         </h3>
         {savedMsg && (
           <span className="rounded-full bg-green-50 px-3 py-1 text-xs font-bold text-green-700">
@@ -88,6 +110,47 @@ export default function ProfileManager({ profile, onRefresh }: ProfileManagerPro
         </div>
       </div>
 
+      {/* Business Categories Manager */}
+      <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+        <p className="text-xs font-bold uppercase text-slate-700">
+          Business Categories (For &quot;Select Your Requirement&quot; Dropdown)
+        </p>
+        <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+          <input
+            type="text"
+            placeholder="Add category (e.g., Dental Clinics)"
+            value={newCategory}
+            onChange={(e) => setNewCategory(e.target.value)}
+            className="flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+          />
+          <button
+            type="button"
+            onClick={addCategory}
+            className="rounded-xl bg-royal-600 px-4 py-2 text-xs font-bold text-white"
+          >
+            + Add Category
+          </button>
+        </div>
+
+        <div className="mt-3 flex flex-wrap gap-2">
+          {(form.businessCategories || []).map((cat, idx) => (
+            <span
+              key={idx}
+              className="inline-flex items-center gap-2 rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 ring-1 ring-slate-200"
+            >
+              {cat}
+              <button
+                type="button"
+                onClick={() => removeCategory(idx)}
+                className="font-bold text-red-500"
+              >
+                ✕
+              </button>
+            </span>
+          ))}
+        </div>
+      </div>
+
       <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
         <div>
           <label className="text-xs font-bold uppercase text-slate-700">
@@ -118,9 +181,6 @@ export default function ProfileManager({ profile, onRefresh }: ProfileManagerPro
             }
             className="mt-1.5 h-2 w-full cursor-pointer accent-royal-600"
           />
-          <p className="mt-1 text-[11px] text-slate-500">
-            Recommended: 25%–35% so the reel is clearly visible without disturbing text on mobile.
-          </p>
         </div>
       </div>
 
@@ -281,7 +341,7 @@ export default function ProfileManager({ profile, onRefresh }: ProfileManagerPro
         disabled={saving}
         className="w-full rounded-xl bg-royal-600 py-3 text-sm font-bold text-white hover:bg-royal-700"
       >
-        {saving ? "Saving..." : "Save Profile, Stats & Video"}
+        {saving ? "Saving..." : "Save Profile, Categories & Video"}
       </button>
     </form>
   );
