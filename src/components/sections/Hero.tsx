@@ -7,6 +7,7 @@ interface HeroProps {
   profile: SiteProfile;
   onBookClick: () => void;
   onBookPlan?: (summary: string) => void;
+  onOpenRequirement?: () => void;
 }
 
 type PlanMode = "organic" | "paid" | "premium";
@@ -27,7 +28,7 @@ const PLAN_DETAILS: Record<
   organic: {
     label: "Organic Growth",
     subtitle: "Videography, Editing, Social Media Promotion & Lead Strategy Tricks",
-    growthRange: "100%",
+    growthRange: "+20% to +35%",
     minBudget: 8000,
     maxBudget: 50000,
     defaultBudget: 15000,
@@ -66,7 +67,12 @@ const PLAN_DETAILS: Record<
   },
 };
 
-export default function Hero({ profile, onBookClick, onBookPlan }: HeroProps) {
+export default function Hero({
+  profile,
+  onBookClick,
+  onBookPlan,
+  onOpenRequirement,
+}: HeroProps) {
   const [mode, setMode] = useState<PlanMode>("organic");
   const [budget, setBudget] = useState<number>(PLAN_DETAILS.organic.defaultBudget);
   const [apptDate, setApptDate] = useState("");
@@ -99,7 +105,7 @@ export default function Hero({ profile, onBookClick, onBookPlan }: HeroProps) {
         <div className="lg:col-span-6">
           <div className="inline-flex items-center gap-2 rounded-full border border-royal-100 bg-white/85 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-royal-700 shadow-sm backdrop-blur">
             <span className="h-2 w-2 animate-pulse rounded-full bg-growth-500" />
-            Certified Digital Marketing Team
+            Certified Digital Marketing &amp; Growth Team
           </div>
 
           <h1 className="mt-5 text-4xl font-extrabold leading-[1.12] tracking-tight text-slate-900 sm:text-5xl">
@@ -114,18 +120,26 @@ export default function Hero({ profile, onBookClick, onBookPlan }: HeroProps) {
             growth straight to your WhatsApp.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3.5">
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            {onOpenRequirement && (
+              <button
+                onClick={onOpenRequirement}
+                className="w-full rounded-xl bg-royal-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-royal-600/25 transition hover:bg-royal-700 active:scale-95 sm:w-auto"
+              >
+                Select Your Requirement →
+              </button>
+            )}
             <button
               onClick={onBookClick}
               className="rounded-xl bg-growth-500 px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-growth-500/25 transition hover:bg-growth-600 active:scale-95"
             >
-              Book Free Growth Audit →
+              Book Free Audit
             </button>
             <a
               href="#combos"
-              className="rounded-xl border-2 border-royal-600 bg-white/85 px-6 py-3.5 text-sm font-bold text-royal-600 backdrop-blur transition hover:bg-royal-50"
+              className="rounded-xl border-2 border-royal-600 bg-white/85 px-5 py-3 text-sm font-bold text-royal-600 backdrop-blur transition hover:bg-royal-50"
             >
-              View Growth Combos
+              View Combos
             </a>
           </div>
 
