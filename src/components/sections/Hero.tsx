@@ -27,7 +27,7 @@ const PLAN_DETAILS: Record<
   organic: {
     label: "Organic Growth",
     subtitle: "Videography, Editing, Social Media Promotion & Lead Strategy Tricks",
-    growthRange: "+20% to +35%",
+    growthRange: "100%",
     minBudget: 8000,
     maxBudget: 50000,
     defaultBudget: 15000,
@@ -99,7 +99,7 @@ export default function Hero({ profile, onBookClick, onBookPlan }: HeroProps) {
         <div className="lg:col-span-6">
           <div className="inline-flex items-center gap-2 rounded-full border border-royal-100 bg-white/85 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-royal-700 shadow-sm backdrop-blur">
             <span className="h-2 w-2 animate-pulse rounded-full bg-growth-500" />
-            Vizag (Akkayyapalem) • Hyderabad (KPHB)
+            Certified Digital Marketing &amp; Growth Team
           </div>
 
           <h1 className="mt-5 text-4xl font-extrabold leading-[1.12] tracking-tight text-slate-900 sm:text-5xl">
