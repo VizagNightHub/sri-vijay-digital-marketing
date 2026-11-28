@@ -49,6 +49,9 @@ export interface SiteProfile {
   instagramUrl: string;
   youtubeUrl: string;
   extraSocials: SocialLink[];
+  totalProjects: string;
+  totalClients: string;
+  bgVideoUrl: string;
 }
 
 export interface LeadSubmission {
