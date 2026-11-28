@@ -1,5 +1,55 @@
-import { ServiceItem, ComboPackage, OfferItem, SiteProfile } from "@/types";
+import { ServiceItem, ComboPackage, OfferItem, SiteProfile, ClientReel, CaseStudy } from "@/types";
 
+export const DEFAULT_REELS: ClientReel[] = [
+  {
+    id: "reel-1",
+    clientName: "Vizag Jewellery Launch",
+    category: "Videography & Meta Ads",
+    videoUrl: "/intro.mp4",
+    resultTag: "45K+ Local Views",
+  },
+  {
+    id: "reel-2",
+    clientName: "KPHB Dental Care",
+    category: "Reels + Lead Funnel",
+    videoUrl: "/intro.mp4",
+    resultTag: "80+ Leads / Month",
+  },
+  {
+    id: "reel-3",
+    clientName: "Coastal Kitchen & Cafe",
+    category: "Social Media Growth",
+    videoUrl: "/intro.mp4",
+    resultTag: "3.2x Footfall Boost",
+  },
+];
+
+export const DEFAULT_CASE_STUDIES: CaseStudy[] = [
+  {
+    id: "cs-1",
+    clientTitle: "Multi-Specialty Clinic (Vizag)",
+    industry: "Healthcare",
+    beforeMetric: "12 Leads / mo",
+    afterMetric: "85+ Leads / mo",
+    summary: "Local Google Maps SEO + targeted Meta Reels focused on patient trust.",
+  },
+  {
+    id: "cs-2",
+    clientTitle: "Ethnic Fashion Boutique (Hyderabad)",
+    industry: "Retail & Fashion",
+    beforeMetric: "₹45K Online Sales",
+    afterMetric: "₹2.4L+ / mo",
+    summary: "High-retention product reels paired with retargeting WhatsApp catalog ads.",
+  },
+  {
+    id: "cs-3",
+    clientTitle: "Real Estate Plots Venture",
+    industry: "Real Estate",
+    beforeMetric: "₹950 / Lead",
+    afterMetric: "₹210 / Lead",
+    summary: "Drone videography, custom landing page, and automated WhatsApp follow-up.",
+  },
+];
 export const DEFAULT_BUSINESS_CATEGORIES: string[] = [
   "Real Estate & Builders",
   "Hospitals, Clinics & Healthcare",
