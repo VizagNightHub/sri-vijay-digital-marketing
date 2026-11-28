@@ -15,6 +15,7 @@ import {
 } from "@/lib/firestoreService";
 import { ComboPackage, OfferItem, ServiceItem, SiteProfile } from "@/types";
 import LogoIntro from "@/components/sections/LogoIntro";
+import WatermarkVideo from "@/components/sections/WatermarkVideo";
 import Navbar from "@/components/layout/Navbar";
 import Hero from "@/components/sections/Hero";
 import OffersBanner from "@/components/sections/OffersBanner";
@@ -66,17 +67,19 @@ export default function HomePage() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-slate-900">
+    <div className="relative min-h-screen bg-white text-slate-900">
+      <WatermarkVideo videoUrl={profile.bgVideoUrl} />
       <LogoIntro />
       <Navbar
         profile={profile}
         onBookClick={() => openBooking("Free Strategy Audit", "General")}
       />
 
-      <main>
+      <main className="relative z-10">
         <Hero
           profile={profile}
           onBookClick={() => openBooking("Free Strategy Audit", "General")}
+          onBookPlan={(summary) => openBooking(summary, "General")}
         />
         <OffersBanner
           offers={offers}
