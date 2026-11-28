@@ -26,12 +26,14 @@ import ContactSection from "@/components/sections/ContactSection";
 import Footer from "@/components/layout/Footer";
 import MobileActionBar from "@/components/layout/MobileActionBar";
 import BookingModal from "@/components/sections/BookingModal";
+import RequirementModal from "@/components/sections/RequirementModal";
 
 export default function HomePage() {
   const [profile, setProfile] = useState<SiteProfile>(DEFAULT_PROFILE);
   const [services, setServices] = useState<ServiceItem[]>(DEFAULT_SERVICES);
   const [combos, setCombos] = useState<ComboPackage[]>(DEFAULT_COMBOS);
   const [offers, setOffers] = useState<OfferItem[]>(DEFAULT_OFFERS);
+  const [reqOpen, setReqOpen] = useState(false);
 
   const [booking, setBooking] = useState<{
     isOpen: boolean;
@@ -67,7 +69,7 @@ export default function HomePage() {
   };
 
   return (
-    <div className="relative min-h-screen bg-white text-slate-900">
+    <div className="relative min-h-screen bg-transparent text-slate-900">
       <WatermarkVideo
         videoUrl={profile.bgVideoUrl}
         opacityPercent={profile.bgVideoOpacity}
@@ -83,6 +85,7 @@ export default function HomePage() {
           profile={profile}
           onBookClick={() => openBooking("Free Strategy Audit", "General")}
           onBookPlan={(summary) => openBooking(summary, "General")}
+          onOpenRequirement={() => setReqOpen(true)}
         />
         <OffersBanner
           offers={offers}
@@ -103,7 +106,7 @@ export default function HomePage() {
       <Footer profile={profile} />
       <MobileActionBar
         profile={profile}
-        onBookClick={() => openBooking("Growth Combo / Strategy Call", "Combo")}
+        onBookClick={() => setReqOpen(true)}
       />
 
       <BookingModal
@@ -112,6 +115,12 @@ export default function HomePage() {
         selectedItem={booking.item}
         itemType={booking.type}
         whatsappNumber={profile.whatsappNumber}
+      />
+
+      <RequirementModal
+        isOpen={reqOpen}
+        onClose={() => setReqOpen(false)}
+        profile={profile}
       />
     </div>
   );
