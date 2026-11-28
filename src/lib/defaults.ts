@@ -6,14 +6,14 @@ export const DEFAULT_PROFILE: SiteProfile = {
   founderName: "P. Balaji",
   whatsappNumber: "918885020133",
   phoneDisplay: "+91 88850 20133",
-  email: "contact@srivijaydigital.com",
+  email: "srivijayadigitalmarketing@gmail.com",
   headOffice: "Akkayyapalem, Visakhapatnam (Vizag), Andhra Pradesh",
   branchOffice: "KPHB Colony, Kukatpally, Hyderabad, Telangana",
   aboutSummary:
     "Led by Founder P. Balaji, Sri Vijay Digital Marketing helps local businesses, startups, and growing brands turn online attention into measurable revenue through performance ads, search visibility, and creative storytelling.",
   creditText:
     "Sri Vijaya Digital Marketing website designed and developed by Lenka Ventures - Design Team",
-  instagramUrl: "https://instagram.com/",
+  instagramUrl: "https://www.instagram.com/sri_vijay_digital_marketing?evlk=a2N4OGdrd3VlMHFn&utm_source=qr",
   youtubeUrl: "https://youtube.com/",
   extraSocials: [],
 };
