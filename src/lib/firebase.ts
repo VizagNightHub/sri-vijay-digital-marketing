@@ -161,4 +161,4 @@ export async function deleteCaseStudy(id: string): Promise<void> {
   await deleteDoc(doc(db, "case_studies", id));
 }
 
-export async function submit
+export async function submitLead(lead: Omit<LeadSubmission
