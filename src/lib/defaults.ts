@@ -1,7 +1,7 @@
 import { ServiceItem, ComboPackage, OfferItem, SiteProfile } from "@/types";
 
 export const DEFAULT_PROFILE: SiteProfile = {
-  companyName: "Sri Vijay Digital Marketing",
+  companyName: "Sri Vijaya Digital Marketing",
   tagline: "Strategy • Growth • Success",
   founderName: "P. Balaji",
   whatsappNumber: "918885020133",
@@ -10,9 +10,9 @@ export const DEFAULT_PROFILE: SiteProfile = {
   headOffice: "Akkayyapalem, Visakhapatnam (Vizag), Andhra Pradesh",
   branchOffice: "KPHB Colony, Kukatpally, Hyderabad, Telangana",
   aboutSummary:
-    "Led by Founder P. Balaji, Sri Vijay Digital Marketing helps local businesses, startups, and growing brands turn online attention into measurable revenue through performance ads, search visibility, and creative storytelling.",
+    "Led by Founder P. Balaji, Sri Vijaya Digital Marketing helps local businesses, startups, and growing brands turn online attention into measurable revenue through performance ads, search visibility, and creative storytelling.",
   creditText:
-    "Sri Vijaya Digital Marketing website designed and developed by Lenka Ventures - Design Team",
+    "Sri Vijaya Digital Marketing collaborating with Lenka Ventures",
   instagramUrl: "https://instagram.com/",
   youtubeUrl: "https://youtube.com/",
   extraSocials: [],
