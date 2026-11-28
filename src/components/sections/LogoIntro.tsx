@@ -30,7 +30,6 @@ export default function LogoIntro() {
             playsInline
             preload="auto"
             onEnded={() => setVisible(false)}
-            onError={() => setVisible(false)}
             className="h-full w-full max-w-md object-contain sm:max-w-lg"
           />
 
