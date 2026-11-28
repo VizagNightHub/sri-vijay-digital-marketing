@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { SiteProfile } from "@/types";
 
 interface NavbarProps {
@@ -12,17 +13,17 @@ export default function Navbar({ profile, onBookClick }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const navLinks = [
-    { label: "Services", href: "#services" },
-    { label: "Combos", href: "#combos" },
-    { label: "Offers", href: "#offers" },
-    { label: "About", href: "#about" },
-    { label: "Contact", href: "#contact" },
+    { label: "Services", href: "/#services" },
+    { label: "Combos", href: "/#combos" },
+    { label: "Offers", href: "/#offers" },
+    { label: "About & Terms", href: "/about" },
+    { label: "Contact", href: "/#contact" },
   ];
 
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
-        <a href="#top" className="flex items-center gap-3">
+        <Link href="/" className="flex items-center gap-3">
           <img
             src="/logo.jpeg"
             alt={profile.companyName}
@@ -30,23 +31,23 @@ export default function Navbar({ profile, onBookClick }: NavbarProps) {
           />
           <div>
             <span className="block text-base font-extrabold tracking-tight text-royal-700 sm:text-lg">
-              SRI <span className="text-growth-500">VIJAY</span>
+              SRI <span className="text-growth-500">VIJAYA</span>
             </span>
             <span className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">
               Digital Marketing
             </span>
           </div>
-        </a>
+        </Link>
 
         <nav className="hidden items-center gap-7 md:flex">
           {navLinks.map((link) => (
-            <a
+            <Link
               key={link.href}
               href={link.href}
               className="text-sm font-semibold text-slate-700 transition hover:text-royal-600"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
           <button
             onClick={onBookClick}
@@ -75,14 +76,14 @@ export default function Navbar({ profile, onBookClick }: NavbarProps) {
         <div className="border-t border-slate-100 bg-white px-4 py-4 md:hidden">
           <div className="flex flex-col gap-3">
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
                 className="rounded-md px-2 py-1.5 text-sm font-semibold text-slate-700 hover:bg-royal-50 hover:text-royal-600"
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
             <button
               onClick={() => {
