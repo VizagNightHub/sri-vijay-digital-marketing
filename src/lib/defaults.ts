@@ -1,5 +1,17 @@
 import { ServiceItem, ComboPackage, OfferItem, SiteProfile } from "@/types";
 
+export const DEFAULT_BUSINESS_CATEGORIES: string[] = [
+  "Real Estate & Builders",
+  "Hospitals, Clinics & Healthcare",
+  "Restaurants, Cafes & Food Brands",
+  "Jewellery, Fashion & Boutiques",
+  "Education, Coaching & Institutes",
+  "Automobiles & Showrooms",
+  "Retail Stores & Supermarkets",
+  "E-Commerce & D2C Brands",
+  "Other Business",
+];
+
 export const DEFAULT_PROFILE: SiteProfile = {
   companyName: "Sri Vijaya Digital Marketing",
   tagline: "Strategy • Growth • Success",
@@ -11,8 +23,7 @@ export const DEFAULT_PROFILE: SiteProfile = {
   branchOffice: "KPHB Colony, Kukatpally, Hyderabad, Telangana",
   aboutSummary:
     "Led by Founder P. Balaji, Sri Vijaya Digital Marketing helps local businesses, startups, and growing brands turn online attention into measurable revenue through performance ads, search visibility, and creative storytelling.",
-  creditText:
-    "Sri Vijaya Digital Marketing collaborating with Lenka Ventures",
+  creditText: "Sri Vijaya Digital Marketing collaborating with Lenka Ventures",
   instagramUrl: "https://instagram.com/",
   youtubeUrl: "https://youtube.com/",
   extraSocials: [],
@@ -20,6 +31,7 @@ export const DEFAULT_PROFILE: SiteProfile = {
   totalClients: "75+",
   bgVideoUrl: "",
   bgVideoOpacity: 28,
+  businessCategories: DEFAULT_BUSINESS_CATEGORIES,
 };
 
 export const DEFAULT_SERVICES: ServiceItem[] = [
