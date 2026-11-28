@@ -159,7 +159,7 @@ export default function Footer({ profile }: FooterProps) {
         <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/15 pt-6 text-center text-xs text-royal-100/90 sm:flex-row sm:text-left">
           <p>© {new Date().getFullYear()} {profile.companyName}. All rights reserved.</p>
           <p className="font-medium text-white">
-            Sri Vijaya Digital Marketing collaborating with Lenka Ventures
+            Sri Vijaya Digital Marketing | Collaborating Partner: LENKA VENTURES |
           </p>
         </div>
       </div>
