@@ -2,15 +2,21 @@
 
 interface WatermarkVideoProps {
   videoUrl?: string;
+  opacityPercent?: number;
 }
 
-export default function WatermarkVideo({ videoUrl }: WatermarkVideoProps) {
+export default function WatermarkVideo({
+  videoUrl,
+  opacityPercent = 28,
+}: WatermarkVideoProps) {
   if (!videoUrl) return null;
+
+  const clampedOpacity = Math.min(70, Math.max(5, opacityPercent)) / 100;
 
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-white"
     >
       <video
         src={videoUrl}
@@ -19,9 +25,10 @@ export default function WatermarkVideo({ videoUrl }: WatermarkVideoProps) {
         loop
         playsInline
         preload="metadata"
-        className="h-full w-full object-cover opacity-[0.09] grayscale-[20%]"
+        style={{ opacity: clampedOpacity }}
+        className="h-full w-full object-cover"
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-white/75 via-white/55 to-white/85" />
+      <div className="absolute inset-0 bg-white/35" />
     </div>
   );
 }
