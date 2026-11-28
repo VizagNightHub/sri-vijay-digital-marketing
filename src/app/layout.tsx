@@ -8,7 +8,7 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Sri Vijay Digital Marketing | Strategy • Growth • Success",
+  title: "Sri Vijaya Digital Marketing | Strategy • Growth • Success",
   description:
     "Full-stack digital marketing agency founded by P. Balaji with offices in Vizag (Akkayyapalem) and Hyderabad (KPHB). SEO, Google & Meta Ads, Social Media, and Growth Combos.",
   icons: {
