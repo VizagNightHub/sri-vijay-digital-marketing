@@ -19,6 +19,7 @@ export const DEFAULT_PROFILE: SiteProfile = {
   totalProjects: "120+",
   totalClients: "75+",
   bgVideoUrl: "",
+  bgVideoOpacity: 28,
 };
 
 export const DEFAULT_SERVICES: ServiceItem[] = [
