@@ -38,7 +38,7 @@ export default function ProfileManager({ profile, onRefresh }: ProfileManagerPro
     setSavedMsg("");
     await saveSiteProfile(form);
     setSaving(false);
-    setSavedMsg("Profile updated live!");
+    setSavedMsg("Profile, Stats & Video updated live!");
     onRefresh();
   };
 
@@ -47,15 +47,58 @@ export default function ProfileManager({ profile, onRefresh }: ProfileManagerPro
       onSubmit={handleSubmit}
       className="mx-auto max-w-3xl space-y-5 rounded-2xl border border-slate-200 bg-white p-6"
     >
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="text-lg font-bold text-royal-700">
-          Company Profile, Offices &amp; Social Links
+          Company Profile, Live Stats &amp; Background Reel
         </h3>
         {savedMsg && (
           <span className="rounded-full bg-green-50 px-3 py-1 text-xs font-bold text-green-700">
             {savedMsg}
           </span>
         )}
+      </div>
+
+      <div className="grid gap-4 rounded-xl border border-royal-100 bg-royal-50/50 p-4 sm:grid-cols-2">
+        <div>
+          <label className="text-xs font-bold uppercase text-royal-700">
+            Total Projects (Footer &amp; Hero)
+          </label>
+          <input
+            type="text"
+            placeholder="e.g., 120+"
+            value={form.totalProjects || ""}
+            onChange={(e) => setForm({ ...form, totalProjects: e.target.value })}
+            className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-bold"
+          />
+        </div>
+        <div>
+          <label className="text-xs font-bold uppercase text-royal-700">
+            No. of Clients (Footer &amp; Hero)
+          </label>
+          <input
+            type="text"
+            placeholder="e.g., 75+"
+            value={form.totalClients || ""}
+            onChange={(e) => setForm({ ...form, totalClients: e.target.value })}
+            className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-bold"
+          />
+        </div>
+      </div>
+
+      <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+        <label className="text-xs font-bold uppercase text-slate-700">
+          Background Watermark Video / Client Reel URL (.mp4)
+        </label>
+        <input
+          type="url"
+          placeholder="https://.../client-reel.mp4"
+          value={form.bgVideoUrl || ""}
+          onChange={(e) => setForm({ ...form, bgVideoUrl: e.target.value })}
+          className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm"
+        />
+        <p className="mt-1.5 text-[11px] text-slate-500">
+          Plays silently at low opacity in the background so mobile users can scroll and tap smoothly without distraction.
+        </p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
@@ -215,7 +258,7 @@ export default function ProfileManager({ profile, onRefresh }: ProfileManagerPro
         disabled={saving}
         className="w-full rounded-xl bg-royal-600 py-3 text-sm font-bold text-white hover:bg-royal-700"
       >
-        {saving ? "Saving..." : "Save Profile Changes"}
+        {saving ? "Saving..." : "Save Profile, Stats & Video"}
       </button>
     </form>
   );
