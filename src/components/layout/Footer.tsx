@@ -8,8 +8,41 @@ interface FooterProps {
 
 export default function Footer({ profile }: FooterProps) {
   return (
-    <footer className="bg-royal-700 text-white">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <footer className="relative z-10 bg-royal-700 text-white">
+      <div className="border-b border-white/15 bg-royal-800/60">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-4 py-6 sm:grid-cols-4 sm:px-6 lg:px-8">
+          <div className="rounded-xl bg-white/5 p-4 text-center">
+            <p className="text-2xl font-extrabold text-growth-400 sm:text-3xl">
+              {profile.totalProjects}
+            </p>
+            <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-royal-100">
+              Total Projects
+            </p>
+          </div>
+          <div className="rounded-xl bg-white/5 p-4 text-center">
+            <p className="text-2xl font-extrabold text-white sm:text-3xl">
+              {profile.totalClients}
+            </p>
+            <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-royal-100">
+              No. of Clients
+            </p>
+          </div>
+          <div className="rounded-xl bg-white/5 p-4 text-center">
+            <p className="text-2xl font-extrabold text-growth-400 sm:text-3xl">2</p>
+            <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-royal-100">
+              Offices (Vizag &amp; Hyd)
+            </p>
+          </div>
+          <div className="rounded-xl bg-white/5 p-4 text-center">
+            <p className="text-2xl font-extrabold text-white sm:text-3xl">360°</p>
+            <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-royal-100">
+              Digital Growth
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div className="mx-auto max-w-7xl px-4 py-14 pb-24 sm:px-6 md:pb-14 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div>
             <div className="flex items-center gap-3">
