@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { ServiceItem } from "@/types";
 
 interface ServicesSectionProps {
@@ -50,8 +51,16 @@ function ServiceIcon({ type }: { type: ServiceItem["iconType"] }) {
 }
 
 export default function ServicesSection({ services, onBookService }: ServicesSectionProps) {
+  const categories = ["All", ...Array.from(new Set(services.map((s) => s.category)))];
+  const [activeCat, setActiveCat] = useState("All");
+
+  const filtered =
+    activeCat === "All"
+      ? services
+      : services.filter((s) => s.category === activeCat);
+
   return (
-    <section id="services" className="bg-slate-50 py-20">
+    <section id="services" className="relative z-10 bg-slate-50/90 py-20 backdrop-blur-[2px]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-growth-500">
@@ -61,22 +70,38 @@ export default function ServicesSection({ services, onBookService }: ServicesSec
             Full-Stack Digital Marketing Services
           </h2>
           <p className="mt-3 text-base text-slate-600">
-            Every campaign is engineered for measurable leads, brand authority, and sustainable revenue.
+            Filter by growth channel and tap any service to get a custom quote on WhatsApp.
           </p>
         </div>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((service, idx) => (
+        <div className="mt-8 flex flex-wrap justify-center gap-2">
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              onClick={() => setActiveCat(cat)}
+              className={`rounded-full px-4 py-2 text-xs font-bold transition ${
+                activeCat === cat
+                  ? "bg-royal-600 text-white shadow-sm"
+                  : "bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-royal-50 hover:text-royal-600"
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {filtered.map((service, idx) => (
             <div
               key={service.id || idx}
-              className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-royal-500/40 hover:shadow-md"
+              className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-royal-500/40 hover:shadow-lg"
             >
               <div>
                 <div className="flex items-center justify-between">
                   <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-royal-50">
                     <ServiceIcon type={service.iconType} />
                   </div>
-                  <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
+                  <span className="rounded-full bg-royal-50 px-3 py-1 text-xs font-bold text-royal-700">
                     {service.category}
                   </span>
                 </div>
@@ -100,7 +125,7 @@ export default function ServicesSection({ services, onBookService }: ServicesSec
 
               <button
                 onClick={() => onBookService(service.title)}
-                className="mt-6 text-left text-sm font-bold text-royal-600 transition hover:text-growth-500"
+                className="mt-6 inline-flex items-center text-left text-sm font-bold text-royal-600 transition hover:text-growth-500"
               >
                 Enquire About This Service →
               </button>
