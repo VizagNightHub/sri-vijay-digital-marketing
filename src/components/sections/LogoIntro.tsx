@@ -24,11 +24,13 @@ export default function LogoIntro() {
         >
           <video
             src="/intro.mp4"
+            poster="/logo.jpeg"
             autoPlay
             muted
             playsInline
             preload="auto"
             onEnded={() => setVisible(false)}
+            onError={() => setVisible(false)}
             className="h-full w-full max-w-md object-contain sm:max-w-lg"
           />
 
