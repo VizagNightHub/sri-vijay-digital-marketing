@@ -2,25 +2,39 @@
 
 import { useEffect, useState } from "react";
 import {
+  DEFAULT_CASE_STUDIES,
   DEFAULT_COMBOS,
   DEFAULT_OFFERS,
   DEFAULT_PROFILE,
+  DEFAULT_REELS,
   DEFAULT_SERVICES,
 } from "@/lib/defaults";
 import {
+  getCaseStudies,
   getCombos,
   getOffers,
+  getReels,
   getServices,
   getSiteProfile,
 } from "@/lib/firestoreService";
-import { ComboPackage, OfferItem, ServiceItem, SiteProfile } from "@/types";
+import {
+  CaseStudy,
+  ClientReel,
+  ComboPackage,
+  OfferItem,
+  ServiceItem,
+  SiteProfile,
+} from "@/types";
 import LogoIntro from "@/components/sections/LogoIntro";
 import WatermarkVideo from "@/components/sections/WatermarkVideo";
 import Navbar from "@/components/layout/Navbar";
 import Hero from "@/components/sections/Hero";
 import OffersBanner from "@/components/sections/OffersBanner";
 import ServicesSection from "@/components/sections/ServicesSection";
+import ReelsShowcase from "@/components/sections/ReelsShowcase";
 import CombosSection from "@/components/sections/CombosSection";
+import ReadinessChecker from "@/components/sections/ReadinessChecker";
+import CaseStudiesAndFaq from "@/components/sections/CaseStudiesAndFaq";
 import ProfileSection from "@/components/sections/ProfileSection";
 import ContactSection from "@/components/sections/ContactSection";
 import Footer from "@/components/layout/Footer";
@@ -33,6 +47,8 @@ export default function HomePage() {
   const [services, setServices] = useState<ServiceItem[]>(DEFAULT_SERVICES);
   const [combos, setCombos] = useState<ComboPackage[]>(DEFAULT_COMBOS);
   const [offers, setOffers] = useState<OfferItem[]>(DEFAULT_OFFERS);
+  const [reels, setReels] = useState<ClientReel[]>(DEFAULT_REELS);
+  const [caseStudies, setCaseStudies] = useState<CaseStudy[]>(DEFAULT_CASE_STUDIES);
   const [reqOpen, setReqOpen] = useState(false);
 
   const [booking, setBooking] = useState<{
@@ -47,16 +63,20 @@ export default function HomePage() {
 
   useEffect(() => {
     async function loadLiveContent() {
-      const [p, s, c, o] = await Promise.all([
+      const [p, s, c, o, r, cs] = await Promise.all([
         getSiteProfile(),
         getServices(),
         getCombos(),
         getOffers(),
+        getReels(),
+        getCaseStudies(),
       ]);
       setProfile(p);
       setServices(s);
       setCombos(c);
       setOffers(o);
+      setReels(r);
+      setCaseStudies(cs);
     }
     loadLiveContent();
   }, []);
@@ -95,10 +115,18 @@ export default function HomePage() {
           services={services}
           onBookService={(title) => openBooking(title, "Service")}
         />
+        <ReelsShowcase
+          reels={reels}
+          onBookReel={(title) => openBooking(title, "Service")}
+        />
         <CombosSection
           combos={combos}
           onBookCombo={(name) => openBooking(name, "Combo")}
         />
+        <ReadinessChecker
+          onClaimFix={(summary) => openBooking(summary, "General")}
+        />
+        <CaseStudiesAndFaq caseStudies={caseStudies} />
         <ProfileSection profile={profile} />
         <ContactSection profile={profile} />
       </main>
