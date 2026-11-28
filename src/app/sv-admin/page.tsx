@@ -4,15 +4,19 @@ import { useEffect, useState } from "react";
 import { onAuthStateChanged, signOut, User } from "firebase/auth";
 import { auth } from "@/lib/firebase";
 import {
+  getCaseStudies,
   getCombos,
   getLeads,
   getOffers,
+  getReels,
   getServices,
   getSiteProfile,
   seedDefaultsToFirestore,
 } from "@/lib/firestoreService";
 import { DEFAULT_PROFILE } from "@/lib/defaults";
 import {
+  CaseStudy,
+  ClientReel,
   ComboPackage,
   LeadSubmission,
   OfferItem,
@@ -25,8 +29,9 @@ import CombosManager from "@/components/admin/CombosManager";
 import OffersManager from "@/components/admin/OffersManager";
 import ProfileManager from "@/components/admin/ProfileManager";
 import LeadsManager from "@/components/admin/LeadsManager";
+import ReelsAndCasesManager from "@/components/admin/ReelsAndCasesManager";
 
-type Tab = "leads" | "combos" | "offers" | "services" | "profile";
+type Tab = "leads" | "combos" | "offers" | "services" | "reels" | "profile";
 
 export default function AdminDashboardPage() {
   const [user, setUser] = useState<User | null>(null);
@@ -37,21 +42,27 @@ export default function AdminDashboardPage() {
   const [services, setServices] = useState<ServiceItem[]>([]);
   const [combos, setCombos] = useState<ComboPackage[]>([]);
   const [offers, setOffers] = useState<OfferItem[]>([]);
+  const [reels, setReels] = useState<ClientReel[]>([]);
+  const [caseStudies, setCaseStudies] = useState<CaseStudy[]>([]);
   const [leads, setLeads] = useState<LeadSubmission[]>([]);
   const [seeding, setSeeding] = useState(false);
 
   const loadAll = async () => {
-    const [p, s, c, o, l] = await Promise.all([
+    const [p, s, c, o, r, cs, l] = await Promise.all([
       getSiteProfile(),
       getServices(),
       getCombos(),
       getOffers(),
+      getReels(),
+      getCaseStudies(),
       getLeads().catch(() => []),
     ]);
     setProfile(p);
     setServices(s);
     setCombos(c);
     setOffers(o);
+    setReels(r);
+    setCaseStudies(cs);
     setLeads(l);
   };
 
@@ -79,7 +90,7 @@ export default function AdminDashboardPage() {
     await seedDefaultsToFirestore();
     await loadAll();
     setSeeding(false);
-    alert("Starter services, combos, offers, and profile loaded to Firebase!");
+    alert("Starter services, combos, offers, reels, case studies, and profile loaded!");
   };
 
   return (
@@ -94,7 +105,7 @@ export default function AdminDashboardPage() {
             />
             <div>
               <h1 className="text-lg font-extrabold text-royal-700">
-                Sri Vijay Admin Portal
+                Sri Vijaya Admin Portal
               </h1>
               <p className="text-xs text-slate-500">Logged in as {user.email}</p>
             </div>
@@ -133,7 +144,8 @@ export default function AdminDashboardPage() {
               ["combos", `Combos (${combos.length})`],
               ["offers", `Offers (${offers.length})`],
               ["services", `Services (${services.length})`],
-              ["profile", "Profile & Socials"],
+              ["reels", `Reels & Results (${reels.length})`],
+              ["profile", "Profile & Categories"],
             ] as [Tab, string][]
           ).map(([key, label]) => (
             <button
@@ -154,6 +166,13 @@ export default function AdminDashboardPage() {
         {activeTab === "combos" && <CombosManager combos={combos} onRefresh={loadAll} />}
         {activeTab === "offers" && <OffersManager offers={offers} onRefresh={loadAll} />}
         {activeTab === "services" && <ServicesManager services={services} onRefresh={loadAll} />}
+        {activeTab === "reels" && (
+          <ReelsAndCasesManager
+            reels={reels}
+            caseStudies={caseStudies}
+            onRefresh={loadAll}
+          />
+        )}
         {activeTab === "profile" && <ProfileManager profile={profile} onRefresh={loadAll} />}
       </div>
     </div>
