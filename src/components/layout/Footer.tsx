@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { SiteProfile } from "@/types";
 
 interface FooterProps {
@@ -97,11 +98,12 @@ export default function Footer({ profile }: FooterProps) {
               Quick Links
             </h4>
             <ul className="mt-4 space-y-2 text-sm text-royal-100">
-              <li><a href="#services" className="hover:text-white">Digital Marketing Services</a></li>
-              <li><a href="#combos" className="hover:text-white">Growth Combos</a></li>
-              <li><a href="#offers" className="hover:text-white">Special Offers</a></li>
-              <li><a href="#about" className="hover:text-white">About Agency</a></li>
-              <li><a href="#contact" className="hover:text-white">Contact Us</a></li>
+              <li><Link href="/#services" className="hover:text-white">Digital Marketing Services</Link></li>
+              <li><Link href="/#combos" className="hover:text-white">Growth Combos</Link></li>
+              <li><Link href="/#offers" className="hover:text-white">Special Offers</Link></li>
+              <li><Link href="/about" className="hover:text-white">About Agency</Link></li>
+              <li><Link href="/about#terms" className="hover:text-white">Terms &amp; Conditions</Link></li>
+              <li><Link href="/#contact" className="hover:text-white">Contact Us</Link></li>
             </ul>
           </div>
 
@@ -156,7 +158,9 @@ export default function Footer({ profile }: FooterProps) {
 
         <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/15 pt-6 text-center text-xs text-royal-100/90 sm:flex-row sm:text-left">
           <p>© {new Date().getFullYear()} {profile.companyName}. All rights reserved.</p>
-          <p className="font-medium text-white">{profile.creditText}</p>
+          <p className="font-medium text-white">
+            Sri Vijaya Digital Marketing collaborating with Lenka Ventures
+          </p>
         </div>
       </div>
     </footer>
