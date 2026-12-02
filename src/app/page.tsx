@@ -25,7 +25,6 @@ import {
   ServiceItem,
   SiteProfile,
 } from "@/types";
-import LogoIntro from "@/components/sections/LogoIntro";
 import WatermarkVideo from "@/components/sections/WatermarkVideo";
 import Navbar from "@/components/layout/Navbar";
 import Hero from "@/components/sections/Hero";
@@ -94,7 +93,6 @@ export default function HomePage() {
         videoUrl={profile.bgVideoUrl}
         opacityPercent={profile.bgVideoOpacity}
       />
-      <LogoIntro />
       <Navbar
         profile={profile}
         onBookClick={() => openBooking("Free Strategy Audit", "General")}
