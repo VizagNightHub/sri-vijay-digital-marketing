@@ -8,17 +8,28 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Sri Vijaya Digital Marketing | Best Digital Marketing Agency in Vizag & Hyderabad",
+  title: "Sri Vijaya Digital Marketing | Best Digital Marketing Agency in Vizag & Hyderabad | Collaborating Partner: LENKA VENTURES |",
   description:
-    "Sri Vijaya Digital Marketing (Founder: P. Balaji) — SEO, Google Ads, Meta Ads, Videography, Reels & Lead Strategy in Akkayyapalem, Vizag & KPHB, Hyderabad.",
+    "Sri Vijaya Digital Marketing (Founder: P. Balaji) — SEO, Google Ads, Meta Ads, Videography, Reels & Lead Strategy in Akkayyapalem, Vizag & KPHB, Hyderabad.| Collaborating Partner: LENKA DESIGN STUDIO A Division of LENKA VENTURES |",
   keywords: [
+    "Sri Vijay Digital Marketing",
     "Sri Vijaya Digital Marketing",
-    "Digital Marketing Agency in Vizag",
-    "Digital Marketing in Akkayyapalem",
-    "Digital Marketing Agency in Hyderabad KPHB",
-    "SEO Services Vizag",
-    "Meta Ads Google Ads Agency",
-    "Videography and Reels Marketing",
+    "Sri Vijay Digital Marketing Vizag",
+    "Sri Vijaya Digital Marketing Hyderabad",
+    "P Balaji Digital Marketing",
+    "Best Digital Marketing Agency in Vizag",
+    "Digital Marketing Agency in Akkayyapalem",
+    "Digital Marketing Company in Visakhapatnam",
+    "Best Digital Marketing Agency in Hyderabad",
+    "Digital Marketing Agency in KPHB Kukatpally",
+    "SEO Services in Vizag and Hyderabad",
+    "Google Ads Agency Vizag",
+    "Meta Ads Facebook Instagram Marketing",
+    "Videography and Reels Marketing Agency",
+    "Social Media Management India",
+    "Local SEO and Google Business Profile",
+    "Lead Generation Agency Vizag Hyderabad",
+    "Website Design and Digital Marketing",
   ],
   openGraph: {
     title: "Sri Vijaya Digital Marketing | Strategy • Growth • Success",
